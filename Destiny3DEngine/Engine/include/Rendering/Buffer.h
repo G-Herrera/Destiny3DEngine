@@ -23,7 +23,7 @@ public:
    * @param mesh The mesh component containing vertex and index data.
    * @param bindFlag The bind flags specifying how the buffer will be used (e.g., vertex buffer, index buffer).
    * @return HRESULT Indicates success or failure of the initialization.
-	 */
+   */
 	HRESULT 
   init(Device& device, const MeshComponent& mesh, unsigned int bindFlag);
 
@@ -33,7 +33,7 @@ public:
    * @param device The Direct3D device used to create the buffer.
    * @param ByteWidth The size of the buffer in bytes.
    * @return HRESULT Indicates success or failure of the initialization.
-	 */
+   */
 	HRESULT 
   init(Device& device, unsigned int ByteWidth);
 
@@ -65,7 +65,7 @@ public:
    * @param NumBuffers The number of buffers to bind.
    * @param setPixelShader A flag indicating whether to set the pixel shader (default is false).
    * @param format The format of the index buffer (default is DXGI_FORMAT_UNKNOWN).
-	 */
+   */
   void 
   render(DeviceContext& deviceContext,
          unsigned int StartSlot,
@@ -75,7 +75,7 @@ public:
 
   /**
    * @brief Destroys the buffer and releases associated resources.
-	 */
+   */
   void 
   destroy();
 
@@ -86,7 +86,7 @@ public:
    * @param desc A reference to a D3D11_BUFFER_DESC structure that describes the buffer.
    * @param initData A pointer to a D3D11_SUBRESOURCE_DATA structure that contains the initial data for the buffer (can be nullptr).
    * @return HRESULT Indicates success or failure of the buffer creation.
-	 */
+   */
   HRESULT 
   createBuffer(Device& device, D3D11_BUFFER_DESC& desc, D3D11_SUBRESOURCE_DATA* initData);
 
@@ -94,8 +94,9 @@ public:
    * @brief Gets the underlying Direct3D buffer.
    * 
    * @return ID3D11Buffer* A pointer to the underlying ID3D11Buffer.
-	 */
-  ID3D11Buffer* getBuffer() const noexcept { return m_buffer; }
+   */
+  ID3D11Buffer* 
+  getBuffer() const noexcept { return m_buffer; }
 public:
   ID3D11Buffer* m_buffer = nullptr;///> The underlying Direct3D buffer.
 private:

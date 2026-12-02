@@ -18,7 +18,7 @@ public:
    * @param depthStencil The depth stencil buffer texture to be used for depth testing.
    * @param Format The format of the depth stencil view.
    * @return HRESULT indicating success or failure.
-	 */
+   */
   HRESULT 
   init(Device& device, Texture2D& depthStencil, DXGI_FORMAT Format);
   
@@ -30,7 +30,7 @@ public:
    * @param Format The format of the depth stencil view.
    * @param ViewDimension The view dimension of the depth stencil view.
    * @return HRESULT indicating success or failure.
-	 */
+   */
   HRESULT 
   init(Device& device, 
        Texture2D& depthStencil, 
@@ -39,7 +39,7 @@ public:
   
   /**
    * @brief Updates the depth stencil view. This function can be used to perform any necessary updates before rendering.
-	 */
+   */
   void 
   update();
   
@@ -47,13 +47,13 @@ public:
    * @brief Renders the scene using the specified device context.
    * 
    * @param deviceContext The device context used for rendering.
-	 */
+   */
   void 
   render(DeviceContext& deviceContext);
 
   /**
    * @brief Destroys the depth stencil view and releases associated resources.
-	 */
+   */
   void 
   destroy();
 
@@ -61,7 +61,7 @@ public:
    * @brief Retrieves the underlying ID3D11DepthStencilView pointer.
    * 
    * @return Pointer to the ID3D11DepthStencilView interface.
-	 */
+   */
 	ID3D11DepthStencilView* getDepthStencilView() const { return m_DepthStencilView; }
 
   /**

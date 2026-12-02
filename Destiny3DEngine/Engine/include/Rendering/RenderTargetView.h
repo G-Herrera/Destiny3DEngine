@@ -12,9 +12,9 @@ public:
   RenderTargetView()  = default;
   ~RenderTargetView() = default;
   /**
-	 * @brief Initializes the RenderTargetView with a device, back buffer texture, and format.
+   * @brief Initializes the RenderTargetView with a device, back buffer texture, and format.
    * 
-	 * @param device The Direct3D device used for rendering.
+   * @param device The Direct3D device used for rendering.
    * @param backBuffer The back buffer texture to be used as the render target.
    * @param Format The format of the render target view.
    * @return HRESULT indicating success or failure.
@@ -24,7 +24,7 @@ public:
   
 	/**
    *
-	 * @brief Initializes the RenderTargetView with a device, input texture, view dimension, and format.
+   * @brief Initializes the RenderTargetView with a device, input texture, view dimension, and format.
    * 
    * @param device The Direct3D device used for rendering.
    * @param inTex The input texture to be used as the render target.
@@ -40,7 +40,7 @@ public:
 
   /**
    * @brief Updates the render target view. This function can be used to perform any necessary updates before rendering.
-	 */
+   */
   void 
   update();
 
@@ -51,7 +51,7 @@ public:
    * @param depthStencilView The depth stencil view used for depth testing.
    * @param numViews The number of views to render.
    * @param ClearColor The color used to clear the render target view.
-	 */
+   */
   void 
   render(DeviceContext& deviceContext,
          DepthStencilView& depthStencilView,
@@ -63,13 +63,13 @@ public:
    * 
    * @param deviceContext The device context used for rendering.
    * @param numViews The number of views to render.
-	 */
+   */
   void 
   render(DeviceContext& deviceContext, unsigned int numViews);
 
   /**
    * @brief Destroys the render target view and releases any associated resources.
-	 */
+   */
   void
   destroy();
 
@@ -77,7 +77,7 @@ public:
    * @brief Retrieves the underlying ID3D11RenderTargetView pointer.
    * 
    * @return ID3D11RenderTargetView* The pointer to the Direct3D render target view.
-	 */
+   */
   ID3D11RenderTargetView* 
   getRenderTargetView() const {return m_renderTargetView;}
 

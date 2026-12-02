@@ -24,18 +24,15 @@ Engine::Implementation {
   Device device;
   DeviceContext deviceContext;
   IDXGISwapChain* swapChain = nullptr;
-  //ID3D11RenderTargetView* renderTargetView = nullptr;
   RenderTargetView renderTargetView;
   Texture2D backBuffer;
   Texture2D depthStencilBuffer;
-  //ID3D11DepthStencilView* depthStencilView = nullptr;
   DepthStencilView depthStencilView;
   
 	Buffer vertexBuffer;
 	Buffer indexBuffer;
   ID3D11Buffer* transformBuffer = nullptr;
   
-  //ID3D11RasterizerState* rasterizerState = nullptr;
   RasterizerState rasterizerState;
   
   std::chrono::steady_clock::time_point startTime{};
@@ -92,16 +89,14 @@ Engine::Implementation {
 }
 
   /**
-    * @brief Releases all Direct3D resources and resets the engine state.
-    * 
-    * This includes releasing the device, device context, swap chain, render target view,
-    * depth stencil view, buffers, shaders, and input layout. It also resets the window handle,
-    * width, and height to their default values.
-    */
-  
+   * @brief Releases all Direct3D resources and resets the engine state.
+   * 
+   * This includes releasing the device, device context, swap chain, render target view,
+   * depth stencil view, buffers, shaders, and input layout. It also resets the window handle,
+   * width, and height to their default values.
+   */
   void 
   ReleaseResources() noexcept {    
-    //SafeRelease(rasterizerState);
     rasterizerState.destroy();
     SafeRelease(transformBuffer);
     indexBuffer.destroy();
@@ -111,10 +106,8 @@ Engine::Implementation {
     SafeRelease(pixelShader);
     SafeRelease(vertexShader);
     
-    //SafeRelease(depthStencilView);
     depthStencilView.destroy();
     depthStencilBuffer.destroy();
-    //SafeRelease(renderTargetView);
     renderTargetView.destroy();
 
     SafeRelease(swapChain);
@@ -230,9 +223,6 @@ Engine::Initialize(void* nativeWindow, std::uint32_t width, std::uint32_t height
     return false;
   }
   
-  /*result = engine.device.CreateRenderTargetView(engine.backBuffer.GetTexture(),
-                                                nullptr, 
-                                                &engine.renderTargetView);*/
 
   result = result = engine.renderTargetView.init(engine.device,
                                                  engine.backBuffer,
